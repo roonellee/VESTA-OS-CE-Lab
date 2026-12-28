@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VESTA OS CE Lab</title>
+<style>
+:root{--bg:#101116;--panel:#1d202a;--panel2:#272b38;--accent:#a78bfa;--muted:#9da3b4;--white:#f7f7fb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08090d;color:var(--white);font-family:Arial, sans-serif}
+body{display:grid;place-items:center}.screen{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);aspect-ratio:16/9;background:radial-gradient(ellipse at 85% 0%,#29213f 0%,transparent 42%),var(--bg);padding:3.2%;display:flex;flex-direction:column;gap:4%}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:clamp(10px,1.6vw,18px)}.brand{font-weight:700;letter-spacing:.16em;color:#fff}
+.hero{display:flex;justify-content:space-between;align-items:end}.eyebrow{font-size:clamp(9px,1.2vw,14px);letter-spacing:.18em;color:var(--accent)}h1{font-size:clamp(24px,4vw,46px);margin:.3em 0 0;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5%;flex:1;min-height:0}.tile{border:1px solid #343747;background:linear-gradient(145deg,#292d3b,#1a1d27);border-radius:18px;padding:7%;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-width:0}.tile:active{transform:scale(.98);border-color:var(--accent)}.ico{font-size:clamp(22px,3vw,36px);color:var(--accent)}.tile b{font-size:clamp(12px,1.7vw,20px);font-weight:600}.tile small{font-size:clamp(8px,1vw,12px);color:var(--muted)}
+.bottom{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:clamp(8px,1vw,12px)}
+.panel{position:absolute;inset:0;background:#101116f5;padding:5%;display:none;flex-direction:column;gap:14px}.panel.show{display:flex}.panelhead{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:clamp(20px,3vw,34px);margin:0}.btn{border:1px solid #45495b;background:#252938;color:white;padding:12px 18px;border-radius:12px;font-size:clamp(11px,1.3vw,16px)}.btn.primary{background:#7055bd;border-color:#9176dd}video{width:100%;height:100%;max-height:65%;background:#050507;object-fit:contain;border-radius:12px}.muted{color:var(--muted);font-size:clamp(10px,1.2vw,14px)}
+.ai-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;min-height:0;flex:1}.chat{border:1px solid #343747;background:#171a23;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0}.messages{overflow:auto;display:flex;flex-direction:column;gap:9px;flex:1}.msg{padding:10px 13px;border-radius:13px;background:#252938;max-width:90%;font-size:clamp(11px,1.25vw,15px);line-height:1.4}.msg.user{align-self:flex-end;background:#57428f}.composer{display:flex;gap:8px}.composer input{min-width:0;flex:1;background:#0e1017;border:1px solid #45495b;border-radius:10px;color:white;padding:10px;font-size:14px}.ai-side{border:1px solid #343747;border-radius:16px;padding:14px;background:#191c26;display:flex;flex-direction:column;gap:12px}.statusline{font-size:12px;color:var(--muted)}.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d6a84e;margin-right:7px}.statusdot.good{background:#6acb91}.mic{width:48px;height:42px;font-size:20px;padding:0}.ai-note{font-size:11px;color:#aeb3c2;line-height:1.45}.pill{border:1px solid #45495b;border-radius:20px;padding:6px 9px;font-size:11px;color:#c7c9d4}
+</style></head>
+<body><main class="screen">
+<header class="top"><span class="brand">VESTA OS</span><span>CE LAB&nbsp;&nbsp; · &nbsp;&nbsp;<span id="clock">--:--</span></span></header>
+<section class="hero"><div><div class="eyebrow">MULTIMEDIA SYSTEM</div><h1>Добро пожаловать,<br>Александр Евгеньевич</h1></div><div class="muted">Виртуальная платформа · 800 × 480</div></section>
+<section class="tiles">
+<div class="tile" onclick="openPanel('videoPanel')"><span class="ico">▷</span><b>Видео</b><small>USB · Плеер</small></div>
+<div class="tile" onclick="openPanel('musicPanel')"><span class="ico">♫</span><b>Музыка</b><small>Медиатека</small></div>
+<div class="tile" onclick="openPanel('radioPanel')"><span class="ico">◉</span><b>Радио</b><small>Виртуальный модуль</small></div>
+<div class="tile" onclick="openPanel('settingsPanel')"><span class="ico">⚙</span><b>Система</b><small>Настройки и диагностика</small></div>
+<div class="tile" onclick="openPanel('aiPanel')"><span class="ico">✦</span><b>VESTA AI</b><small>Офлайн-помощник</small></div>
+</section>
+<footer class="bottom"><span>VESTA OS CE LAB · BUILD 0.1</span><span id="status">Аппаратные модули: виртуальные</span></footer>
+</main>
+<section class="panel" id="videoPanel"><div class="panelhead"><h2>Видеоплеер</h2><button class="btn" onclick="closePanels()">Назад</button></div><div class="muted">Выбери видеофайл на телефоне. Реальная совместимость зависит от декодеров Android.</div><input id="picker" type="file" accept="video/*" hidden onchange="loadVideo(this)"><button class="btn primary" onclick="document.getElementById('picker').click()">Открыть видео</button><video id="player" controls playsinline></video><div id="filename" class="muted">Файл не выбран</div></section>
+<section class="panel" id="musicPanel"><div class="panelhead"><h2>Музыка</h2><button class="btn" onclick="closePanels()">Назад</button></div><p class="muted">Музыкальный модуль прототипа. Интеграция медиатеки будет следующим этапом.</p></section>
+<section class="panel" id="radioPanel"><div class="panelhead"><h2>Радио</h2><button class="btn" onclick="closePanels()">Назад</button></div><p class="muted">Виртуальный модуль. Для настоящего радио потребуется интеграция с аппаратным тюнером Media-Nav.</p></section>
+<section class="panel" id="settingsPanel"><div class="panelhead"><h2>Диагностика</h2><button class="btn" onclick="closePanels()">Назад</button></div><p class="muted">Профиль экрана: 800 × 480 · Альбомная ориентация</p><p class="muted">Среда: Android WebView · VESTA Shell prototype 0.1</p><p class="muted">MIPS / Windows CE: эмуляция ещё не подключена</p></section>
+<section class="panel" id="aiPanel">
+ <div class="panelhead"><div><div class="eyebrow">VESTA INTELLIGENCE</div><h2>VESTA AI</h2></div><button class="btn" onclick="closePanels()">Назад</button></div>
+ <div class="ai-layout">
+  <div class="chat"><div class="messages" id="messages"><div class="msg">Добро пожаловать, Александр Евгеньевич. VESTA готова к работе. Пока я умею выполнять базовые локальные команды. Полноценная языковая модель ещё не подключена.</div></div>
+   <div class="composer"><input id="prompt" placeholder="Скажите или напишите команду…" onkeydown="if(event.key==='Enter')sendPrompt()"><button class="btn mic" id="micBtn" onclick="startVoice()">🎙</button><button class="btn primary" onclick="sendPrompt()">Отправить</button></div>
+  </div>
+  <aside class="ai-side"><b>Состояние компонентов</b>
+   <div class="statusline"><span class="statusdot" id="asrDot"></span><span id="asrStatus">Проверка офлайн-распознавания…</span></div>
+   <div class="statusline"><span class="statusdot" id="ttsDot"></span><span id="ttsStatus">Проверка локального голоса…</span></div>
+   <div class="statusline"><span class="statusdot"></span>Локальная LLM: не установлена</div>
+   <div class="statusline"><span class="statusdot good"></span>Интернет-доступ приложению не требуется</div>
+   <div class="pill">Голос: русский · офлайн</div><div class="pill">Память: локальная, будет подключена отдельно</div>
+   <p class="ai-note">Распознавание и синтез используют только системные офлайн-компоненты Android, если на телефоне установлены русские языковые пакеты. Наличие и качество голоса проверяются на самом устройстве.</p>
+   <p class="ai-note">Сейчас доступны демонстрационные команды интерфейса. Управление магнитолой и автомобильными системами не подключено. Критические системы автомобиля недоступны для команд.</p>
+  </aside>
+ </div>
+</section>
+<script>
+function openPanel(id){closePanels();document.getElementById(id).classList.add('show')}
+function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'))}
+function loadVideo(input){const f=input.files&&input.files[0];if(!f)return;const v=document.getElementById('player');if(v.dataset.url)URL.revokeObjectURL(v.dataset.url);const u=URL.createObjectURL(f);v.src=u;v.dataset.url=u;document.getElementById('filename').textContent=f.name;v.play().catch(()=>{})}
+function addMessage(text,who){const el=document.createElement('div');el.className='msg '+(who||'');el.textContent=text;const box=document.getElementById('messages');box.appendChild(el);box.scrollTop=box.scrollHeight}
+function answer(text){addMessage(text,'');if(window.VestaNative)window.VestaNative.speak(text)}
+function sendPrompt(){const input=document.getElementById('prompt');const text=input.value.trim();if(!text)return;input.value='';addMessage(text,'user');const q=text.toLowerCase();
+ if(q.includes('видео')||q.includes('плеер')){closePanels();openPanel('videoPanel');answer('Открываю видеоплеер.');}
+ else if(q.includes('музык')||q.includes('песн')){closePanels();openPanel('musicPanel');answer('Музыкальный раздел открыт.');}
+ else if(q.includes('радио')){closePanels();openPanel('radioPanel');answer('Открываю радио. Сейчас доступен только демонстрационный экран.');}
+ else if(q.includes('настрой')||q.includes('систем')){closePanels();openPanel('settingsPanel');answer('Открываю настройки системы.');}
+ else if(q.includes('привет')||q.includes('здравств'))answer('Здравствуйте, Александр Евгеньевич. Я на связи.');
+ else if(q.includes('помощь')||q.includes('что умеешь'))answer('Пока я могу открывать разделы видео, музыки, радио и системы, а также отвечать на простые приветствия. Для свободного диалога нужно установить локальную языковую модель.');
+ else answer('Команда распознана, но локальная языковая модель ещё не установлена. Сейчас я не буду притворяться, что умею понимать всё подряд.');
+}
+function startVoice(){if(window.VestaNative)window.VestaNative.listen();else answer('Голосовой мост недоступен в браузерном предпросмотре.');}
+window.vestaListening=function(active){document.getElementById('micBtn').textContent=active?'…':'🎙'};
+window.vestaAsrResult=function(text,error){if(error){addMessage(error,'');return}if(text){document.getElementById('prompt').value=text;sendPrompt()}};
+window.vestaVoiceStatus=function(ok){document.getElementById('ttsDot').className='statusdot '+(ok?'good':'');document.getElementById('ttsStatus').textContent=ok?'Русский офлайн-голос доступен':'Локальный русский голос не найден'};
+window.vestaTtsUnavailable=function(){addMessage('На телефоне не найден установленный русский офлайн-голос.','')};
+(function checkNative(){if(window.VestaNative){const ok=window.VestaNative.hasOfflineAsr();document.getElementById('asrDot').className='statusdot '+(ok?'good':'');document.getElementById('asrStatus').textContent=ok?'Офлайн-распознавание доступно':'Офлайн-распознавание недоступно'}else{document.getElementById('asrStatus').textContent='Доступно только в APK-приложении'}})();
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
+</script></body></html>
